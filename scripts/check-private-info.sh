@@ -4,12 +4,14 @@
 #   scripts/check-private-info.sh            check every file git would publish
 #   scripts/check-private-info.sh --staged   check the next commit (used by the pre-commit hook)
 #   scripts/check-private-info.sh --push     check commits about to leave this Mac (used by the pre-push hook)
+#   scripts/check-private-info.sh --build x  check the finished app in folder x (used by release.sh)
 #
 # Your details are read from this Mac each time, so nothing private is written in this file.
 # To block more words, run: git config --add lowtide.private "some words"   (stays on this Mac)
 # To allow an email address you're happy to publish: git config lowtide.publicEmail "address"
 
 set -uo pipefail
+export LC_ALL=C   # so that grep and tr also read files that aren't text
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 problems=0
@@ -63,13 +65,19 @@ harmless_emails='@users\.noreply\.github\.com$|^noreply@|@example\.(com|org)$|^g
 
 # MARK: Checks
 
-# Checks the text in $text. $1 says where it came from.
-check_text() {
-    local word entry line found
+# Looks for your details in $text. $1 says where it came from.
+check_words() {
+    local word line
     for word in ${words[@]+"${words[@]}"}; do
         line="$(grep -a -n -i -F -m1 -- "$word" "$text" | cut -d: -f1)"
         [ -n "$line" ] && report "$1, line $line: a personal detail from this Mac"
     done
+}
+
+# Checks the text in $text for everything.
+check_text() {
+    local entry line found
+    check_words "$1"
     found="$(grep -a -o -E '/Users/[A-Za-z0-9._-]+' "$text" | sort -u | grep -v -E "$placeholder_homes")"
     [ -n "$found" ] && report "$1: the path of someone's home folder"
     found="$(grep -a -o -E '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+' "$text" | sort -u | grep -v -E "$harmless_emails")"
@@ -126,6 +134,13 @@ case "${1:-}" in
                 done < <(git diff-tree -r --root --no-commit-id --name-only --diff-filter=ACMR -z "$commit")
             done
         done
+        ;;
+    --build)
+        while IFS= read -r -d '' file; do
+            # Some files store text with an empty byte between the letters.
+            tr -d '\0' < "$file" > "$text"
+            check_words "${file#"$2"/}"
+        done < <(find "$2" -type f -print0)
         ;;
     *)
         while IFS= read -r -d '' file; do
