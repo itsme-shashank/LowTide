@@ -14,6 +14,7 @@
 | `sound.js` | Makes the sounds of the sea, the birds and everything you touch |
 | `shapes.js` | The outlines of the glass letters and the map pieces |
 | `images` | Pictures of the app with sample data, still pictures of the sea, and things that lie on the sand |
+| `robots.txt` | Tells search engines and link previews that they may read the page |
 | `fonts` | SN Pro, under the [SIL Open Font License](fonts/OFL.txt) |
 
 ## Put it online
