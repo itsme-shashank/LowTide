@@ -240,7 +240,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.lowtide.app;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.itsme-shashank.LowTide";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Debug;
@@ -263,7 +263,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				MARKETING_VERSION = 0.1;
-				PRODUCT_BUNDLE_IDENTIFIER = local.lowtide.app;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.itsme-shashank.LowTide";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
