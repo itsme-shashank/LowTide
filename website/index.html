@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LowTide, the Mac cleaner you can see through</title>
+<meta name="description" content="LowTide shows what fills your Mac's storage and memory, clears what you don't need, and can put it back. Free and open source.">
+<meta name="theme-color" content="#f6cdb4">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LowTide, the Mac cleaner you can see through">
+<meta property="og:description" content="Shows what fills your storage and memory, clears what you don't need, and can put it back. Free and open source.">
+<meta property="og:image" content="images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg hidden>
+  <defs>
+    <g id="i-waves"><path d="M3 7.5c2.2 0 2.2-1.6 4.5-1.6S9.8 7.5 12 7.5s2.2-1.6 4.5-1.6S18.8 7.5 21 7.5M3 12.5c2.2 0 2.2-1.6 4.5-1.6s2.3 1.6 4.5 1.6 2.2-1.6 4.5-1.6 2.3 1.6 4.5 1.6M3 17.5c2.2 0 2.2-1.6 4.5-1.6s2.3 1.6 4.5 1.6 2.2-1.6 4.5-1.6 2.3 1.6 4.5 1.6"/></g>
+    <g id="i-drive"><path d="M6.2 5.5h11.6L21 13.5v3.3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.3zM3.2 13.5h17.6M17 16.2h.01"/></g>
+    <g id="i-bubbles"><circle cx="9" cy="14.5" r="5"/><circle cx="16.8" cy="7" r="2.8"/><path d="M17.8 14.2v4.2M15.7 16.3h4.2M7 13.2c.4-.9 1.1-1.4 2-1.6"/></g>
+    <g id="i-hammer"><path d="M13 10.5 5.2 18.3a1.7 1.7 0 0 0 2.4 2.4L15.5 13M9.5 5.5c2.8-2.6 6-2.4 8.2-.2l1.3 1.3v2.2l2 2-2.7 2.7-2-2h-1.8l-2.3-2.3c0-2.2-1.2-3.3-2.7-3.7z"/></g>
+    <g id="i-grid"><rect x="4" y="4" width="6.8" height="6.8" rx="2"/><rect x="13.2" y="4" width="6.8" height="6.8" rx="2"/><rect x="4" y="13.2" width="6.8" height="6.8" rx="2"/><rect x="13.2" y="13.2" width="6.8" height="6.8" rx="2"/></g>
+    <g id="i-gauge"><path d="M5.6 18.4a9 9 0 1 1 12.8 0M12 13l3.8-4.2"/><circle cx="12" cy="13" r="1.4"/></g>
+    <g id="i-history"><path d="M4 11.5A8.2 8.2 0 1 1 6.4 18M3.2 7.6 4 11.7l4-.9M12 7.8v4.5l3 1.8"/></g>
+    <g id="i-receipt"><path d="M6 3.5h12v17l-2.4-1.6-1.8 1.6-1.8-1.6-1.8 1.6-1.8-1.6L6 20.5zM9 8h6M9 12h6"/></g>
+    <g id="i-menubar"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M15.5 6.8h2.5M13 12.5h5M13 15.5h5"/></g>
+    <g id="i-lock"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></g>
+    <g id="i-check"><path d="m5 12.5 4.5 4.5L19 7.5"/></g>
+    <g id="i-copy"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V7A2.5 2.5 0 0 0 13 4.5H7A2.5 2.5 0 0 0 4.5 7v6A2.5 2.5 0 0 0 7 15.5h1.5"/></g>
+    <g id="i-back"><path d="M9 14.5 4.5 10 9 5.5M4.8 10H14a5.5 5.5 0 0 1 0 11h-2.5"/></g>
+    <g id="i-down"><path d="m6 9.5 6 6 6-6"/></g>
+    <g id="i-box"><path d="m12 3.5 8 4.3v8.4l-8 4.3-8-4.3V7.8zM4.3 8 12 12.2 19.7 8M12 12.2v8"/></g>
+    <g id="i-speaker"><path d="M4 9.6v4.8h3.2l4.6 4V5.6l-4.6 4z"/></g>
+    <g id="i-loud"><path d="M15.2 9.1c1.5 1.7 1.5 4.1 0 5.8M18 6.6c2.9 3.1 2.9 7.7 0 10.8"/></g>
+    <g id="i-silent"><path d="m15.6 9.7 4.6 4.6M20.2 9.7l-4.6 4.6"/></g>
+    <g id="i-shell"><path d="M9.6 20.4h4.8l1.1-2.4c3.2-1.4 5.6-4.4 5.4-7.6-1-.3-1.6-1-1.7-2-1-.2-1.8-1-1.9-2.1-1.1.1-2-.4-2.4-1.4-.9.6-2 .6-2.9 0-.9.6-2 .6-2.9 0-.4 1-1.3 1.5-2.4 1.4-.1 1.1-.9 1.9-1.9 2.1-.1 1-.7 1.7-1.7 2-.2 3.2 2.2 6.2 5.4 7.6zM12 17.6V9M10 17.4 8 10.2M14 17.4l2-7.2"/></g>
+    <g id="i-trash"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.9 12.5h9.2L17.5 7M10.3 10.8v5.2M13.7 10.8v5.2"/></g>
+  </defs>
+</svg>
+
+<a class="skip" href="#app">Skip the animated part</a>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="images/icon.svg" alt="" width="28" height="28">LowTide</a>
+  <nav aria-label="On this page">
+    <a href="#app">The app</a>
+    <a href="#features">Features</a>
+    <a href="#safety">Safety</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="link" data-repository hidden>GitHub</a>
+  <button type="button" class="ear" data-sound aria-pressed="false" aria-label="Sound of the sea" hidden><svg><use href="#i-speaker"/><use class="on" href="#i-loud"/><use class="off" href="#i-silent"/></svg></button>
+  <a class="button" href="#get">Get LowTide</a>
+</header>
+
+<main>
+
+<!-- The beach. sea.js draws it, and scrolling lowers the tide. -->
+<section class="sea" id="top">
+  <div class="stage" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 9/10)" srcset="images/sea-tall.webp"><img class="still" src="images/sea.webp" alt="" loading="lazy"></picture>
+    <canvas></canvas>
+    <div class="marks"></div>
+  </div>
+  <div class="steps">
+    <div class="step hero">
+      <div class="words">
+        <h1>The Mac cleaner you can see through</h1>
+        <div>
+          <p>LowTide shows what fills your storage and memory, clears what you don't need, and can put it back. Free and open source.</p>
+          <p class="buttons"><a class="button" href="#get">Get LowTide</a><button type="button" class="hear" data-sound aria-pressed="false" hidden><svg><use href="#i-shell"/></svg>Hear the sea</button><a class="link" href="#tour"><span class="mouse">Scroll to lower the tide</span><span class="touch">Lower the tide</span><svg><use href="#i-down"/></svg></a></p>
+        </div>
+      </div>
+    </div>
+    <div class="step low" id="tour">
+      <div class="words">
+        <h2>Your disk fills up like a rising tide</h2>
+        <p>Downloads, caches, old builds, copies of copies. LowTide lowers the water, so you can see what has been sitting underneath.</p>
+      </div>
+    </div>
+    <div class="step map">
+      <div class="words">
+        <h2>Every piece is something on your Mac</h2>
+        <p>A bigger piece is a bigger folder. <span class="look"><span class="mouse">Point at</span><span class="touch">Tap</span> one to see what's inside.</span></p>
+        <div class="inside violet" aria-live="off"></div>
+      </div>
+    </div>
+    <div class="step clean">
+      <div class="words">
+        <h2>Let the water take what you don't need</h2>
+        <p>Each item says what it is, and whether it comes back by itself. You see all of it before anything goes.</p>
+        <ul class="loose"><li class="ocean"><i></i><span>Xcode build files</span><b>9.8 GB</b></li><li class="ocean"><i></i><span>App caches</span><b>8.4 GB</b></li><li class="kelp"><i></i><span>Android and Gradle</span><b>6.4 GB</b></li><li class="amber"><i></i><span>Old installers</span><b>6.2 GB</b></li><li class="amber"><i></i><span>Package downloads</span><b>4.9 GB</b></li><li class="coral"><i></i><span>Leftovers<small> of deleted apps</small></span><b>3.1 GB</b></li><li class="stone"><i></i><span>Logs<small> and crash reports</small></span><b>0.9 GB</b></li></ul>
+        <p class="free"><b>81.8 GB</b> free</p>
+      </div>
+    </div>
+    <div class="step back">
+      <div class="words">
+        <h2>Changed your mind?</h2>
+        <p>Cleaned files wait in the Trash for 7 days. One click puts them back where they were, even after a restart.</p>
+        <p class="note">All sizes on this page are sample data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="app band" id="app">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/></svg></div>
+  <div class="shade" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="found star" src="images/star.webp" alt="" width="360" height="338" loading="lazy">
+  <img class="found conch" src="images/conch.webp" alt="" width="360" height="245" loading="lazy">
+  <img class="found coconut" src="images/coconut.webp" alt="" width="360" height="360" loading="lazy">
+  <div class="inner">
+    <h2>Seven screens to look around in</h2>
+    <p class="lead">These are pictures of the real app with sample data. Pick a screen to switch.</p>
+    <div class="window-room">
+      <div class="window" data-mode="light">
+        <div class="title"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><b class="name">Overview</b><button class="mode" type="button" aria-pressed="false"><span class="sun" aria-hidden="true"></span><span class="say">Dark mode</span></button></div>
+        <div class="side" role="tablist" aria-label="Screens of the app" aria-orientation="vertical">
+          <button role="tab" id="tab-overview" aria-controls="screen" aria-selected="true" data-screen="overview" data-say="How full your disk is, when it will be full, and what is worth fixing first."><i class="tile ocean"><svg><use href="#i-waves"/></svg></i><span>Overview</span></button>
+          <button role="tab" id="tab-storage" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="storage" data-say="The whole disk as pieces of sea glass. In the app you can dive all the way down to a single file."><i class="tile coral"><svg><use href="#i-drive"/></svg></i><span>Storage</span></button>
+          <button role="tab" id="tab-cleanup" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="cleanup" data-say="Every group says what it is, and what happens when you remove it."><i class="tile lagoon"><svg><use href="#i-bubbles"/></svg></i><span>Cleanup</span></button>
+          <button role="tab" id="tab-developer" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="developer" data-say="Xcode, Android, Docker, package downloads and AI models, each measured on its own."><i class="tile violet"><svg><use href="#i-hammer"/></svg></i><span>Developer and AI</span></button>
+          <button role="tab" id="tab-apps" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="apps" data-say="Uninstall an app with everything it stored, or only clear its caches."><i class="tile rose"><svg><use href="#i-grid"/></svg></i><span>Apps</span></button>
+          <button role="tab" id="tab-performance" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="performance" data-say="Memory of each app over days, so a slow leak has nowhere to hide."><i class="tile kelp"><svg><use href="#i-gauge"/></svg></i><span>Performance</span></button>
+          <button role="tab" id="tab-history" aria-controls="screen" aria-selected="false" tabindex="-1" data-screen="history" data-say="Every cleanup you did, with a button to put it back."><i class="tile amber"><svg><use href="#i-history"/></svg></i><span>History</span></button>
+          <p class="disk" aria-hidden="true"><i></i><span><b>81.8 GB free</b>of 494.4 GB</span></p>
+        </div>
+        <div class="screen" id="screen" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"><img src="images/overview-light.webp" width="1640" height="1341" alt="The Overview screen of LowTide, with sample data."></div>
+      </div>
+    </div>
+    <p class="caption" aria-live="polite">How full your disk is, when it will be full, and what is worth fixing first.</p>
+  </div>
+</section>
+
+<section class="features band" id="features">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/><path class="foam" transform="translate(0 5)" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6"/><path class="foam mid" transform="translate(0 11)" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6"/><path class="foam far" transform="translate(0 19)" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6"/></svg></div>
+  <div class="inner">
+    <h2>It remembers, so it can warn you</h2>
+    <p class="lead">LowTide keeps a small daily record on your Mac. That's how it can tell you what changed, and not only what is there today.</p>
+    <div class="tiles">
+
+      <article class="glass ocean wide forecast">
+        <div class="text">
+          <h3>It knows when your disk will be full</h3>
+          <p>LowTide notes the size of everything once a day. So it can show what grew, and the day you run out of space.</p>
+        </div>
+        <div class="chart" role="img" aria-label="Sample chart. Used space climbs from about 370 GB to 412.6 GB, and a dotted line shows when the disk will be full."></div>
+        <div class="row"><p class="answer" aria-live="polite">At this pace, full around <b></b></p><button type="button" class="chip">Clean up 39.7 GB</button></div>
+      </article>
+
+      <article class="glass coral memory">
+        <div class="text">
+          <h3>It spots the app that keeps growing</h3>
+          <p>Memory of each app, over an hour, a day or a week. You get a warning when one keeps using more.</p>
+        </div>
+        <div class="chart" role="img" aria-label="Sample chart. The memory of a web browser climbs while other apps stay level."></div>
+        <div class="row"><p class="answer" aria-live="polite">Web browser, <b>4.2 GB</b></p><button type="button" class="chip">Quit it</button></div>
+      </article>
+
+      <article class="glass rose uninstall">
+        <div class="text">
+          <h3>Uninstall means all of it</h3>
+          <p>An app is often the small part. LowTide finds its data and caches too, and you can keep your data if you like.</p>
+        </div>
+        <div class="stack">
+          <div class="slabs" aria-hidden="true"><div class="slab"></div><div class="slab"></div><div class="slab"></div></div>
+          <dl class="parts"><div><dt>The app</dt><dd>400 MB</dd></div><div><dt>Your data</dt><dd>21.7 GB</dd></div><div><dt>Caches</dt><dd>500 MB</dd></div></dl>
+        </div>
+        <div class="row"><p class="answer" aria-live="polite">A game, <b>22.6 GB</b></p><button type="button" class="chip">Uninstall</button></div>
+      </article>
+
+      <article class="glass violet wide developer">
+        <div class="text">
+          <h3>It knows where developers leave things</h3>
+          <p>Build files, simulators, containers, package downloads and AI models. Go on, throw them around.</p>
+        </div>
+        <div class="pit" aria-hidden="true"></div>
+      </article>
+
+      <article class="glass lagoon photos">
+        <div class="text">
+          <h3>Six shots of one moment</h3>
+          <p>LowTide finds photos that look nearly the same and keeps the sharpest. You can choose another.</p>
+        </div>
+        <div class="pile" aria-hidden="true"></div>
+        <div class="row"><p class="answer" aria-live="polite">6 similar photos</p><button type="button" class="chip">Keep the sharpest</button></div>
+      </article>
+
+      <article class="glass kelp startup">
+        <div class="text">
+          <h3>You decide what starts by itself</h3>
+          <p>Turn a startup item off without deleting it, and turn it on again whenever you like.</p>
+        </div>
+        <ul class="switches">
+          <li><span>Docker<small>1.4 GB of memory</small></span><button type="button" role="switch" aria-checked="true" aria-label="Docker starts by itself"></button></li>
+          <li><span>Slack<small>922 MB of memory</small></span><button type="button" role="switch" aria-checked="true" aria-label="Slack starts by itself"></button></li>
+          <li><span>Spotify<small>410 MB of memory</small></span><button type="button" role="switch" aria-checked="true" aria-label="Spotify starts by itself"></button></li>
+        </ul>
+        <p class="answer" aria-live="polite">Together <b>2.7 GB</b> after you log in</p>
+      </article>
+
+      <article class="glass amber receipt">
+        <div class="text">
+          <h3>You get a receipt</h3>
+          <p>After a cleanup you see the space that was promised, what was measured, and what was left alone and why.</p>
+        </div>
+        <div class="paper" aria-hidden="true"><div>
+          <p><span>Xcode build files</span><b>9.8 GB</b></p><p><span>App caches</span><b>8.4 GB</b></p><p><span>Everything else</span><b>21.5 GB</b></p>
+          <p class="sum"><span>Promised</span><b>39.7 GB</b></p><p class="sum"><span>Measured</span><b>39.6 GB</b></p>
+          <p class="left"><span>Left alone: 1 cache, because its app is open.</span></p>
+        </div></div>
+      </article>
+
+      <article class="desk full menubar">
+        <div class="strip"><span class="finder"><b>Finder</b><span>File</span><span>Edit</span><span>View</span></span><button type="button" aria-expanded="true" aria-controls="panel" aria-label="LowTide in the menu bar"><svg><use href="#i-waves"/></svg></button><span class="clock"></span></div>
+        <div class="text">
+          <h3>One glance, any time</h3>
+          <p>Free space, live readings and the hungriest apps sit in your menu bar. The live readings pause while nobody can see them.</p>
+        </div>
+        <img id="panel" src="images/menu-light.webp" width="640" height="1050" loading="lazy" alt="The menu bar panel with sample data: 81.8 GB free, memory, processor and battery, and the apps that use the most memory.">
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="safety band" id="safety">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/></svg></div>
+  <div class="inner">
+    <h2>Careful, because it's your Mac</h2>
+    <p class="lead">A cleaner is only useful if you can trust it with the button. These rules are checked right before anything moves.</p>
+    <div class="columns">
+      <ul class="rules">
+        <li><h3>Only from a fixed list of places</h3><p>There is one list for each kind of file. Anything else is refused.</p></li>
+        <li><h3>Checked again at the last moment</h3><p>It has to be the same, unchanged item the scan found. Its app has to be closed, and it can't be in a folder you protect.</p></li>
+        <li><h3>The Trash comes first</h3><p>A record is kept, so a cleanup can be undone, even after a crash.</p></li>
+        <li><h3>No undo means a separate question</h3><p>A few things can't go to the Trash, like Docker images. LowTide asks about those on their own.</p></li>
+      </ul>
+      <div class="week">
+        <h3>Seven days to change your mind</h3>
+        <div class="tank" aria-hidden="true"><div class="pebble amber"><b>Old installers</b><span>6.2 GB</span></div></div>
+        <div class="moons" aria-hidden="true"></div>
+        <input type="range" min="0" max="7" value="2" step="1" aria-label="Days since the cleanup">
+        <div class="row"><p class="answer" aria-live="polite"></p><button type="button" class="chip">Put back</button></div>
+      </div>
+    </div>
+    <div class="never">
+      <h3>Never touched, whatever a list says</h3>
+      <ul>
+        <li><svg><use href="#i-lock"/></svg>Passwords and keys</li><li><svg><use href="#i-lock"/></svg>Your photo library</li><li><svg><use href="#i-lock"/></svg>Mail and messages</li><li><svg><use href="#i-lock"/></svg>Contacts and calendars</li><li><svg><use href="#i-lock"/></svg>iPhone backups</li><li><svg><use href="#i-lock"/></svg>Version history of your code</li><li><svg><use href="#i-lock"/></svg>Any folder you add yourself</li>
+      </ul>
+    </div>
+    <div class="nothing">
+      <div>
+        <h2>The button we left out</h2>
+        <p class="lead">Many cleaners have one of these. Go ahead, press it.</p>
+      </div>
+      <div class="perch"><button type="button" class="boost"><span>Free up memory</span></button></div>
+      <p class="answer" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="all band" id="all">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/></svg></div>
+  <div class="inner">
+    <h2>All 42 features</h2>
+    <div class="filter" role="group" aria-label="Show only one part of the app"></div>
+    <div class="list">
+      <section class="ocean" data-group="Overview">
+        <h3><i class="tile"><svg><use href="#i-waves"/></svg></i>Overview</h3>
+        <dl>
+          <div><dt>Free space</dt><dd>Shows how full the disk is, and when it will be full at the current pace</dd></div>
+          <div><dt>Scan</dt><dd>Measures the whole disk in seconds. Shows progress and can be stopped</dd></div>
+          <div><dt>Worth fixing first</dt><dd>Picks up to three things: what's wrong now, then what frees the most without risk</dd></div>
+          <div><dt>What grew this month</dt><dd>The areas that got bigger, from LowTide's own daily record</dd></div>
+          <div><dt>Live readings</dt><dd>Memory, processor, battery and temperature</dd></div>
+          <div><dt>Security check</dt><dd>Shows whether FileVault, Gatekeeper, the firewall and XProtect are on</dd></div>
+        </dl>
+      </section>
+      <section class="coral" data-group="Storage">
+        <h3><i class="tile"><svg><use href="#i-drive"/></svg></i>Storage</h3>
+        <dl>
+          <div><dt>Storage map</dt><dd>Every folder is a piece of sea glass. Click to dive in, or show only what's old or what comes back by itself</dd></div>
+          <div><dt>What grew</dt><dd>A chart of used space with a forecast, and the areas that grew or shrank in a month, three months or a year</dd></div>
+          <div><dt>Large and old files</dt><dd>Files of 50 MB or more in your own folders, with the date they were last opened</dd></div>
+        </dl>
+      </section>
+      <section class="lagoon" data-group="Cleanup">
+        <h3><i class="tile"><svg><use href="#i-bubbles"/></svg></i>Cleanup</h3>
+        <dl>
+          <div><dt>App caches</dt><dd>Files that apps make again. Caches of open apps are locked</dd></div>
+          <div><dt>Old installers</dt><dd>Installers in Downloads and on the Desktop. Ticked only when the app is installed</dd></div>
+          <div><dt>Leftovers</dt><dd>Data from apps that are gone. Only folders with an exact app ID, and only when nothing on the Mac uses it, not even another app from the same maker</dd></div>
+          <div><dt>Logs and crash reports</dt><dd>Those older than a week</dd></div>
+          <div><dt>iCloud files</dt><dd>Frees the copy on this Mac when iCloud has the whole file</dd></div>
+          <div><dt>Duplicates</dt><dd>Files with exactly the same contents. One copy always stays, and code projects are left out</dd></div>
+          <div><dt>Similar photos</dt><dd>Shots from the same moment that look nearly the same. Keeps the sharpest, and you can choose another</dd></div>
+          <div><dt>Mail attachments</dt><dd>Copies of attachments you opened. The originals stay in your messages</dd></div>
+          <div><dt>Browser data</dt><dd>History and cookies. Never bookmarks or passwords</dd></div>
+          <div><dt>Trash</dt><dd>What you threw away yourself, apart from LowTide's own cleanups</dd></div>
+        </dl>
+      </section>
+      <section class="violet" data-group="Developer and AI">
+        <h3><i class="tile"><svg><use href="#i-hammer"/></svg></i>Developer and AI</h3>
+        <dl>
+          <div><dt>Xcode build files</dt><dd>DerivedData for each project, and device support files</dd></div>
+          <div><dt>Android and Gradle</dt><dd>Libraries, build caches, and old Gradle and Android Studio versions. Your settings and local history stay</dd></div>
+          <div><dt>Package downloads</dt><dd>npm, Homebrew, pip, uv, CocoaPods, Yarn, pnpm, Bun, Go, Rust and more</dd></div>
+          <div><dt>AI models</dt><dd>Ollama, LM Studio, Hugging Face, Whisper and GPT4All. Parts that models share stay until the last one goes</dd></div>
+          <div><dt>Docker</dt><dd>Unused images and build cache. Volumes are shown but never removed</dd></div>
+          <div><dt>Simulators</dt><dd>iOS versions Xcode downloaded, except the ones in use</dd></div>
+          <div><dt>Old project folders</dt><dd><code>node_modules</code> and similar folders in projects you haven't touched for 6 months</dd></div>
+          <div><dt>AI coding tools</dt><dd>Old sessions and downloads from Claude Code, Codex and the Claude app</dd></div>
+        </dl>
+      </section>
+      <section class="lagoon" data-group="Cleaning">
+        <h3><i class="tile"><svg><use href="#i-receipt"/></svg></i>Cleaning</h3>
+        <dl>
+          <div><dt>Review first</dt><dd>Shows everything that goes, then moves it to the Trash for 7 days</dd></div>
+          <div><dt>Receipt</dt><dd>Shows the space that was promised, what was measured, and what was left alone and why</dd></div>
+        </dl>
+      </section>
+      <section class="rose" data-group="Apps">
+        <h3><i class="tile"><svg><use href="#i-grid"/></svg></i>Apps</h3>
+        <dl>
+          <div><dt>Installed apps</dt><dd>Every app with its full size: the app, its data and its caches</dd></div>
+          <div><dt>Uninstall, clear or reset</dt><dd>Removes an app with or without its data, or clears only its caches or settings. All of it can be put back</dd></div>
+          <div><dt>Not used lately</dt><dd>Apps you haven't opened for 6 months</dd></div>
+          <div><dt>Updates</dt><dd>Finds new versions in the App Store, through Homebrew and at each app's own address</dd></div>
+          <div><dt>Startup items</dt><dd>Shows what starts by itself, and turns it off without deleting it</dd></div>
+        </dl>
+      </section>
+      <section class="kelp" data-group="Performance">
+        <h3><i class="tile"><svg><use href="#i-gauge"/></svg></i>Performance</h3>
+        <dl>
+          <div><dt>Live monitors</dt><dd>Memory, processor, graphics, battery, temperature and network</dd></div>
+          <div><dt>Memory history</dt><dd>Memory of each app over an hour, a day or a week, and a warning when an app keeps using more</dd></div>
+          <div><dt>Heaviest apps</dt><dd>The apps that use the most memory and processor time, with a button to quit them</dd></div>
+        </dl>
+      </section>
+      <section class="amber" data-group="History">
+        <h3><i class="tile"><svg><use href="#i-history"/></svg></i>History</h3>
+        <dl>
+          <div><dt>Put back or free now</dt><dd>Undoes a cleanup, or frees its space early. If an app made newer files since, those stay in the Trash. This also works after a restart or a crash</dd></div>
+          <div><dt>Never touch</dt><dd>Folders you protect are left out of every list and every cleanup</dd></div>
+        </dl>
+      </section>
+      <section class="stone" data-group="Everywhere">
+        <h3><i class="tile"><svg><use href="#i-menubar"/></svg></i>Everywhere</h3>
+        <dl>
+          <div><dt>Menu bar panel</dt><dd>Free space, live readings and the apps that use the most memory</dd></div>
+          <div><dt>Full Disk Access helper</dt><dd>Explains what LowTide can't see without it, and opens the right setting</dd></div>
+          <div><dt>Beach theme</dt><dd>Sand, a palm, shells and a small crab around the water. The more space is free, the more beach you see. You can turn it off</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="open">
+      <div>
+        <h2>Read every line</h2>
+        <p class="lead">Only one file may move or remove your files, and one other file decides what it may touch. This is a piece of the second one.</p>
+        <ul class="facts"><li>GPL-3.0 license</li><li>No account</li><li>No ads or tracking</li><li>Your files never leave your Mac</li></ul>
+      </div>
+      <figure class="code"><figcaption>SafetyGuard.swift</figcaption><pre tabindex="0" role="region" aria-label="A piece of SafetyGuard.swift"><code><i>/// Never removed, wherever they are: photo libraries,
+/// password vaults and version history.</i>
+<b>static let</b> neverNames = [
+    <u>"*.photoslibrary"</u>, <u>"*.photolibrary"</u>, <u>"*.aplibrary"</u>,
+    <u>"*.keychain"</u>, <u>"*.keychain-db"</u>, <u>"*.agilekeychain"</u>,
+    <u>"*.opvault"</u>, <u>"*.kdbx"</u>, <u>".git"</u>
+]
+<b>private static let</b> neverWords = [
+    <u>"1password"</u>, <u>"bitwarden"</u>, <u>"dashlane"</u>, <u>"lastpass"</u>,
+    <u>"keepass"</u>, <u>"enpass"</u>, <u>"strongbox"</u>
+]</code></pre></figure>
+    </div>
+  </div>
+</section>
+
+<section class="get band" id="get">
+  <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/></svg></div>
+  <div class="inner">
+    <h2>Get LowTide</h2>
+    <p class="lead">There is no ready-made download yet, so you build it on your own Mac. You need macOS 14 or later, and Xcode 26 or later.</p>
+    <ol class="ways">
+      <li data-repository hidden><h3>Get the code</h3><p><a data-repository>Download it from GitHub</a>, or clone it if you know how.</p></li>
+      <li><h3>With Xcode</h3><p>Open <code>LowTide.xcodeproj</code> and press Run.</p></li>
+      <li><h3>With Terminal</h3>
+        <div class="terminal"><button type="button" class="copy"><svg><use href="#i-copy"/></svg><span>Copy</span></button><pre tabindex="0" role="region" aria-label="Commands to build and open LowTide"><code>xcodebuild -project LowTide.xcodeproj -scheme LowTide -configuration Release -derivedDataPath build
+open build/Build/Products/Release/LowTide.app</code></pre></div>
+      </li>
+    </ol>
+    <p class="early"><b>This is an early version.</b> Every feature is built and tested on pretend Macs made of temporary files, but few people have used LowTide on a real one yet. Keep a backup, and tell us what goes wrong.</p>
+
+    <div class="questions" id="questions">
+      <h2>Questions</h2>
+      <div>
+        <details><summary>Is it really free?</summary><p>Yes. LowTide is open source under the GPL-3.0 license. There is no paid version, no trial and no account.</p></details>
+        <details><summary>Can it delete something I need?</summary><p>It only cleans from a fixed list of places, shows you every item first, and moves what you choose to the Trash for 7 days. The few things that can't go to the Trash get a separate question. No software is perfect though, and this is an early version, so keep a backup.</p></details>
+        <details><summary>Why does it ask for Full Disk Access?</summary><p>Without it, macOS hides Mail, Messages, Photos, Safari, the Trash and the data inside other apps, so the numbers would be too low. LowTide explains this before it asks. You can also skip it.</p></details>
+        <details><summary>Does anything leave my Mac?</summary><p>Your files, their names and sizes never do. LowTide only goes online to look for app updates, and only after you ask for that once. It then asks Apple about your App Store apps, asks other apps' own update addresses, and downloads Homebrew's public list of apps.</p></details>
+        <details><summary>Does it scan for viruses?</summary><p>No. macOS already does that with XProtect. LowTide only checks that it's there, along with FileVault, Gatekeeper and the firewall.</p></details>
+        <details><summary>Does it clean Google Drive, OneDrive or Dropbox?</summary><p>No. A file deleted there is deleted everywhere. For iCloud, LowTide can free the copy on your Mac once iCloud has the whole file.</p></details>
+        <details><summary>Which Macs does it run on?</summary><p>It's made for macOS 14 and later, on Apple silicon and Intel. It hasn't been tried on Intel Macs, or on macOS 14, 15 and 26, yet.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="night">
+  <div class="stage" aria-hidden="true"><img class="still" src="images/night.webp" alt="" loading="lazy"></div>
+  <div class="words">
+    <h2>Lower the tide on your Mac</h2>
+    <p class="buttons"><a class="button" href="#get">Get LowTide</a></p>
+  </div>
+  <footer>
+    <p class="moon"></p>
+    <p>LowTide is free software under the GPL-3.0 license. This page sets no cookies, has no trackers and loads nothing from other companies.</p>
+    <p>Letters: SN Pro, under the SIL Open Font License. Mac, macOS, Xcode and iCloud are trademarks of Apple Inc. LowTide isn't connected to Apple or to the other companies named here.</p>
+    <p class="seen"><a href="#top"><img src="images/icon.svg" alt="" width="44" height="44"><span>Cream, three blues, one deep sea. You just scrolled through our icon.</span></a></p>
+  </footer>
+</section>
+
+</main>
+
+<script src="shapes.js"></script>
+<script src="beach.js"></script>
+<script src="sea.js"></script>
+<script src="sound.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

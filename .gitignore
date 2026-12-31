@@ -1,0 +1,26 @@
+# Build output. Built apps can contain the path of the folder they were built in.
+build/
+DerivedData/
+
+# Xcode's personal settings, which include your user name
+xcuserdata/
+*.xcuserstate
+
+# Signing files and secrets
+*.p12
+*.p8
+*.cer
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+.env
+.env.*
+
+# Local tools and macOS
+.claude/
+CLAUDE.local.md
+.vscode/
+.DS_Store
+*.log

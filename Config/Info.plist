@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- What macOS shows when it asks people for permission. Xcode adds the rest of Info.plist by itself. -->
+<dict>
+	<key>NSAppBundlesUsageDescription</key>
+	<string>LowTide moves an app to the Trash when you uninstall it.</string>
+	<key>NSAppDataUsageDescription</key>
+	<string>LowTide measures what other apps store, and clears only what you choose.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>macOS lets only Finder move App Store apps, so LowTide asks Finder to move the ones you uninstall.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>LowTide measures your files to show what takes up space. Your files never leave your Mac.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>LowTide measures your files to show what takes up space. Your files never leave your Mac.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>LowTide looks for old installers and large files here. Your files never leave your Mac.</string>
+	<key>NSFileProviderDomainUsageDescription</key>
+	<string>LowTide finds iCloud files that also take up space on this Mac.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>LowTide compares your photos on this Mac to find similar shots. You choose which ones go.</string>
+</dict>
+</plist>
