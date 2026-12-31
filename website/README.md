@@ -28,7 +28,7 @@ If the address ever changes, also change it at the top of `index.html`. Apps nee
 
 Leave visitor statistics off, because the page promises that it has no trackers.
 
-The download button always leads to the newest release on GitHub. The file there has to be called `LowTide.dmg`, which is what `scripts/release.sh` makes.
+Both download buttons, at the start of the page and under "Get LowTide", always lead to the newest release on GitHub. The file there has to be called `LowTide.dmg`, which is what `scripts/release.sh` makes.
 
 ## When you change it
 
