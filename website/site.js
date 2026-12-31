@@ -1,10 +1,6 @@
 /* LowTide's website: what moves and what you can press. Without this file the page still shows all of its text. */
 'use strict';
 
-// Put the address of the project here once it's public, for example 'https://github.com/name/lowtide'.
-// Every link to the code then appears by itself.
-const REPOSITORY = '';
-
 {
   const $ = (q, from = document) => from.querySelector(q), $$ = (q, from = document) => [...from.querySelectorAll(q)];
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -71,14 +67,6 @@ const REPOSITORY = '';
         catch (error) { console.warn('This browser can’t play the sounds.', error); ears.forEach(b => { b.hidden = true; }); }
       });
     }
-  }
-
-  // ---------------------------------------------------------------- links to the code
-
-  for (const e of $$('[data-repository]')) {
-    if (!REPOSITORY) continue;
-    e.hidden = false;
-    if (e.matches('a')) e.href = REPOSITORY;
   }
 
   // ---------------------------------------------------------------- words and tiles that come up when you reach them

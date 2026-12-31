@@ -6,7 +6,8 @@
 # Without the certificate the app works too, but macOS stops it the first time, and people have to allow it.
 
 set -euo pipefail
-cd "$(git rev-parse --show-toplevel)"
+export TZ=UTC   # otherwise the disk image gives away your time zone
+cd "$(dirname "$0")/.."
 [ -z "$(git status --porcelain)" ] || { echo "Commit your changes first, so that the download matches the code."; exit 1; }
 
 work="$(mktemp -d)"

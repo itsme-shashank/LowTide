@@ -67,22 +67,40 @@ LowTide has no account, ads or tracking, and your files never leave your Mac. It
 
 ## Get started
 
-There's no ready-made download yet, so you build LowTide yourself. You need macOS 14 or later, and Xcode 26 or later. Open `LowTide.xcodeproj` in Xcode and press Run, or use Terminal:
+1. Download [LowTide.dmg](https://github.com/itsme-shashank/LowTide/releases/latest/download/LowTide.dmg), open it, and drag LowTide into Applications. You need macOS 14 or later.
+2. Open LowTide. macOS stops it the first time, because Apple hasn't checked it. Click **Done**.
+3. In **System Settings > Privacy & Security**, scroll down and click **Open Anyway**.
+4. Press **Scan this Mac** on the Overview. LowTide then explains how to turn on Full Disk Access. You can skip that, but then it can't see Mail, Messages, Photos, Safari, the Trash and data inside other apps.
+
+Apple only checks apps from makers who pay for its developer program, and LowTide isn't in it yet. That's also why you have to allow it and turn on Full Disk Access again after each new version.
+
+To look around with made-up data first, open the app from Terminal:
+
+```bash
+open -a LowTide --args -demo YES
+```
+
+### Build it yourself
+
+You need Xcode 26 or later. Open `LowTide.xcodeproj` and press Run, or use Terminal:
 
 ```bash
 xcodebuild -project LowTide.xcodeproj -scheme LowTide -configuration Release -derivedDataPath build
 open build/Build/Products/Release/LowTide.app
 ```
 
-Press **Scan this Mac** on the Overview. LowTide then explains how to turn on Full Disk Access. You can skip that, but then it can't see Mail, Messages, Photos, Safari, the Trash and data inside other apps.
+## The website
 
-macOS forgets these permissions each time you build LowTide again, because your build isn't signed with a developer certificate.
+LowTide has a website too, with a 3D sea where the tide goes out as you scroll. It isn't online yet. To see it, open `website/index.html` in a browser. [How it's made](website/README.md)
 
-To look around with made-up data first, open the app like this:
+<img alt="The top of the website. Big glass letters spell LowTide in a calm sea at sunset, next to a palm and a floating coconut." src="docs/images/website-sea.jpg">
 
-```bash
-open build/Build/Products/Release/LowTide.app --args -demo YES
-```
+<p align="center">
+  <img width="49%" alt="A little further down, the tide is out. The letters stand on wet sand, with a crab and shells in front of them." src="docs/images/website-beach.jpg">
+  <img width="49%" alt="The storage map, made of pieces of sea glass on the sand. A list next to it shows what's inside one piece." src="docs/images/website-map.jpg">
+  <img width="49%" alt="A window with the app in it, where you can switch between its seven screens." src="docs/images/website-app.jpg">
+  <img width="49%" alt="The end of the page at night. The letters glow in the dark sea under the moon." src="docs/images/website-night.jpg">
+</p>
 
 ## Tests
 
@@ -100,7 +118,7 @@ The tests run on pretend Macs made of temporary files, so they never change your
 | `LowTide` | The interface: screens, design, the beach theme, and the store that connects them to the engine |
 | `Tests` | Tests for the engine and for what happens behind the buttons |
 | `Config` | The texts macOS shows when it asks for permission |
-| `scripts` | The privacy check |
+| `scripts` | The privacy check, and the script that makes the download |
 | `website` | The website, a single page without a build step |
 
 ## Contributing

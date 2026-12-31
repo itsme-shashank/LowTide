@@ -16,13 +16,18 @@ One page of plain HTML, CSS and JavaScript. There's no build step and no library
 | `images` | Pictures of the app with sample data, still pictures of the sea, and things that lie on the sand |
 | `fonts` | SN Pro, under the [SIL Open Font License](fonts/OFL.txt) |
 
-## Before you publish it
+## Put it online
 
-1. Put the address of the project in `REPOSITORY`, at the top of `site.js`. The links to the code then appear.
-2. In `index.html`, change `images/share.jpg` to its full address, for example `https://example.com/images/share.jpg`. Without that, apps can't show the picture next to a shared link.
-3. Upload this folder to any host for static pages. There's no build command.
+There's no build step, so any host for static pages works. On Cloudflare Pages:
 
-For GitHub Pages, open **Settings > Pages**, choose **GitHub Actions** as the source and pick **Static HTML**. In the file it suggests, change `path: '.'` to `path: 'website'`.
+1. In the dashboard, open **Workers & Pages** and choose **Create application**. Continue to Pages, and choose **Import an existing Git repository**.
+2. Pick this repository. Leave the build command empty, and enter `website` as the build output directory.
+3. Choose **Save and Deploy**. After that, every push to `main` updates the page.
+4. In `index.html`, change `images/share.jpg` to its full address, for example `https://example.com/images/share.jpg`. Without that, apps can't show the picture next to a shared link.
+
+Leave visitor statistics off, because the page promises that it has no trackers.
+
+The download button always leads to the newest release on GitHub. The file there has to be called `LowTide.dmg`, which is what `scripts/release.sh` makes.
 
 ## When you change it
 

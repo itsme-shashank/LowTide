@@ -12,7 +12,7 @@
 
 set -uo pipefail
 export LC_ALL=C   # so that grep and tr also read files that aren't text
-cd "$(git rev-parse --show-toplevel)" || exit 1
+cd "$(dirname "$0")/.." || exit 1
 
 problems=0
 text="$(mktemp -t lowtide-check)"

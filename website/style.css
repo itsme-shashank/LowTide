@@ -304,10 +304,11 @@ html:not(.sea-on) .look, .touch { display: none } @media (hover: none) { .mouse 
 .code i { font-style: normal; color: #8fb5cb } .code b { font-weight: 500; color: #ff9fd8 } .code u { text-decoration: none; color: #ffd98a }
 
 /* ---- Get it */
-.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 34px 48px; margin-top: 44px } .ways p { margin-top: 8px; color: #cfe5f2 } .ways li:last-child { grid-column: 1 / -1 }
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 34px 48px; margin-top: 44px } .ways p { margin-top: 8px; color: #cfe5f2 } .ways { counter-reset: step } .ways li { counter-increment: step } .ways h3::before { content: counter(step) ". " }
+.get .buttons { margin-top: 32px } .build { margin-top: 44px; max-width: 64em } .build p { padding-bottom: 6px } .build a, .early a { font-weight: 650 }
 .terminal { position: relative; margin-top: 16px; border-radius: 22px; background: #02121f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) } .terminal pre { padding: 26px 26px 28px; font-size: 15px; color: #cdeaf8; white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 120px }
 .copy { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 14px; background: rgba(255, 255, 255, .14); font-weight: 600; font-size: 15px } .copy:hover { background: rgba(255, 255, 255, .24) }
-.early { margin-top: 40px; padding: 24px 28px; border-radius: 24px; background: #efa022; color: #2a1802; max-width: 60em }
+.early { margin-top: 40px; padding: 24px 28px; border-radius: 24px; background: #efa022; color: #2a1802; max-width: 64em }
 .questions { margin-top: clamp(90px, 11vw, 160px); display: grid; grid-template-columns: 1fr 1.9fr; gap: 24px 60px } .questions h2 { position: sticky; top: 100px; align-self: start; padding-bottom: 20px }
 details { border-top: 1px solid rgba(255, 255, 255, .2) } details:last-child { border-bottom: 1px solid rgba(255, 255, 255, .2) }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 68px; font-size: 21px; font-weight: 700; letter-spacing: -.015em; cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
@@ -321,7 +322,7 @@ details p { padding: 0 40px 26px 0; color: #cfe5f2; max-width: 42em }
 .night::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 15vh; background: linear-gradient(#041c30, rgba(4, 28, 48, .55) 40%, transparent); pointer-events: none }
 .night::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 46%; background: linear-gradient(transparent, rgba(3, 18, 32, .88) 60%); pointer-events: none }
 .night .words { position: relative; z-index: 2; min-height: max(82vh, 660px); padding: max(13vh, 100px) 24px 0; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; pointer-events: none } .night .words a { pointer-events: auto }
-.night .button { background: #fff; color: var(--ink) } .night .button::before { background: radial-gradient(60px 14px at 30px 0, transparent 97%, var(--light)) 0 0 / 60px 100% }
+:is(.get, .night) .button { background: #fff; color: var(--ink) } :is(.get, .night) .button::before { background: radial-gradient(60px 14px at 30px 0, transparent 97%, var(--light)) 0 0 / 60px 100% }
 footer { position: relative; z-index: 2; width: min(1200px, 100% - 48px - var(--left) - var(--right)); margin: auto; padding: 0 0 max(34px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; gap: 16px 60px; font-size: 14.5px; line-height: 1.5; color: #bcd6e6 }
 .moon { grid-column: 1 / -1; font: 650 19px/1.4 var(--display); color: #fff; text-shadow: 0 0 4px rgba(3, 20, 36, .8), 0 0 14px rgba(3, 20, 36, .9) } .seen a { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; min-height: 48px } .seen a:hover span { text-decoration: underline; text-underline-offset: .25em }
 
@@ -381,6 +382,7 @@ html:not(.js) .step:not(.hero) .words { padding: 20px 22px; margin: 0 -6px; bord
 }
 
 /* ---- Very small windows, and pages that are zoomed in a lot */
+@media (max-width: 460px) { .bar .link { display: none } }
 @media (max-width: 345px) {
   h1 { font-size: 9vw }
   .bar { left: 8px; right: 8px; gap: 2px; padding-left: 10px } .brand { padding-right: 0; gap: 7px; font-size: 18px } .bar .button { padding: 0 14px; font-size: 15px; margin-left: 0 }

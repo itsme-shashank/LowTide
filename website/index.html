@@ -53,7 +53,7 @@
     <a href="#safety">Safety</a>
     <a href="#questions">Questions</a>
   </nav>
-  <a class="link" data-repository hidden>GitHub</a>
+  <a class="link" href="https://github.com/itsme-shashank/LowTide">GitHub</a>
   <button type="button" class="ear" data-sound aria-pressed="false" aria-label="Sound of the sea" hidden><svg><use href="#i-speaker"/><use class="on" href="#i-loud"/><use class="off" href="#i-silent"/></svg></button>
   <a class="button" href="#get">Get LowTide</a>
 </header>
@@ -385,21 +385,26 @@
   <div class="edge" aria-hidden="true"><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="back" d="M0 81.1C33 83.7 67 84.6 100 82.6C133 80.6 167 75.5 200 68.7C233 61.9 267 53.4 300 46.1C333 38.7 367 32.7 400 29.9C433 27.2 467 27.8 500 31.2C533 34.5 567 40.5 600 46.6C633 52.7 667 58.7 700 62.8C733 66.8 767 68.8 800 68.9C833 69.1 867 67.6 900 66.3C933 64.9 967 64.0 1000 64.7C1033 65.4 1067 67.9 1100 71.2C1133 74.5 1167 78.5 1200 81.1C1233 83.7 1267 84.6 1300 82.6C1333 80.6 1367 75.5 1400 68.7C1433 61.9 1467 53.4 1500 46.1C1533 38.7 1567 32.7 1600 29.9C1633 27.2 1667 27.8 1700 31.2C1733 34.5 1767 40.5 1800 46.6C1833 52.7 1867 58.7 1900 62.8C1933 66.8 1967 68.8 2000 68.9C2033 69.1 2067 67.6 2100 66.3C2133 64.9 2167 64.0 2200 64.7C2233 65.4 2267 67.9 2300 71.2C2333 74.5 2367 78.5 2400 81.1V130H0Z"/></svg><svg viewBox="0 0 2400 130" preserveAspectRatio="none"><path class="front" d="M0 67.6C33 73.8 67 78.5 100 81.0C133 83.5 167 83.8 200 82.9C233 82.1 267 80.1 300 78.4C333 76.7 367 75.3 400 74.5C433 73.7 467 73.4 500 72.6C533 71.8 567 70.4 600 67.6C633 64.7 667 60.4 700 55.0C733 49.6 767 43.3 800 37.9C833 32.5 867 28.1 900 26.4C933 24.7 967 25.8 1000 29.5C1033 33.2 1067 39.5 1100 46.6C1133 53.6 1167 61.3 1200 67.6C1233 73.8 1267 78.5 1300 81.0C1333 83.5 1367 83.8 1400 82.9C1433 82.1 1467 80.1 1500 78.4C1533 76.7 1567 75.3 1600 74.5C1633 73.7 1667 73.4 1700 72.6C1733 71.8 1767 70.4 1800 67.6C1833 64.7 1867 60.4 1900 55.0C1933 49.6 1967 43.3 2000 37.9C2033 32.5 2067 28.1 2100 26.4C2133 24.7 2167 25.8 2200 29.5C2233 33.2 2267 39.5 2300 46.6C2333 53.6 2367 61.3 2400 67.6V130H0Z"/></svg></div>
   <div class="inner">
     <h2>Get LowTide</h2>
-    <p class="lead">There is no ready-made download yet, so you build it on your own Mac. You need macOS 14 or later, and Xcode 26 or later.</p>
+    <p class="lead">Free, and there's nothing to sign up for. You need macOS 14 or later.</p>
+    <p class="buttons"><a class="button" href="https://github.com/itsme-shashank/LowTide/releases/latest/download/LowTide.dmg">Download for Mac</a><a class="link" href="https://github.com/itsme-shashank/LowTide/releases/latest">What's in this version</a></p>
     <ol class="ways">
-      <li data-repository hidden><h3>Get the code</h3><p><a data-repository>Download it from GitHub</a>, or clone it if you know how.</p></li>
-      <li><h3>With Xcode</h3><p>Open <code>LowTide.xcodeproj</code> and press Run.</p></li>
-      <li><h3>With Terminal</h3>
-        <div class="terminal"><button type="button" class="copy"><svg><use href="#i-copy"/></svg><span>Copy</span></button><pre tabindex="0" role="region" aria-label="Commands to build and open LowTide"><code>xcodebuild -project LowTide.xcodeproj -scheme LowTide -configuration Release -derivedDataPath build
-open build/Build/Products/Release/LowTide.app</code></pre></div>
-      </li>
+      <li><h3>Move it</h3><p>Open the download, and drag LowTide into Applications.</p></li>
+      <li><h3>Open it</h3><p>macOS stops it the first time, because Apple hasn't checked it. Click Done.</p></li>
+      <li><h3>Allow it</h3><p>In System Settings, go to Privacy &amp; Security, scroll down and click Open Anyway.</p></li>
     </ol>
-    <p class="early"><b>This is an early version.</b> Every feature is built and tested on pretend Macs made of temporary files, but few people have used LowTide on a real one yet. Keep a backup, and tell us what goes wrong.</p>
+    <details class="build"><summary>Rather build it yourself?</summary>
+      <p>You need Xcode 26 or later. <a href="https://github.com/itsme-shashank/LowTide">Get the code</a>, open <code>LowTide.xcodeproj</code> and press Run. Or use Terminal:</p>
+      <div class="terminal"><button type="button" class="copy"><svg><use href="#i-copy"/></svg><span>Copy</span></button><pre tabindex="0" role="region" aria-label="Commands to build and open LowTide"><code>git clone https://github.com/itsme-shashank/LowTide.git &amp;&amp; cd LowTide
+xcodebuild -project LowTide.xcodeproj -scheme LowTide -configuration Release -derivedDataPath build
+open build/Build/Products/Release/LowTide.app</code></pre></div>
+    </details>
+    <p class="early"><b>This is an early version.</b> Every feature is built and tested on pretend Macs made of temporary files, but few people have used LowTide on a real one yet. Keep a backup, and <a href="https://github.com/itsme-shashank/LowTide/issues">tell us what goes wrong</a>.</p>
 
     <div class="questions" id="questions">
       <h2>Questions</h2>
       <div>
         <details><summary>Is it really free?</summary><p>Yes. LowTide is open source under the GPL-3.0 license. There is no paid version, no trial and no account.</p></details>
+        <details><summary>Why does macOS stop it the first time?</summary><p>Apple only checks apps from makers who pay for its developer program, and LowTide isn't in it yet. So macOS can't tell whether it's safe, and leaves the choice to you. If you'd rather not take our word for it, read the code or build the app yourself.</p></details>
         <details><summary>Can it delete something I need?</summary><p>It only cleans from a fixed list of places, shows you every item first, and moves what you choose to the Trash for 7 days. The few things that can't go to the Trash get a separate question. No software is perfect though, and this is an early version, so keep a backup.</p></details>
         <details><summary>Why does it ask for Full Disk Access?</summary><p>Without it, macOS hides Mail, Messages, Photos, Safari, the Trash and the data inside other apps, so the numbers would be too low. LowTide explains this before it asks. You can also skip it.</p></details>
         <details><summary>Does anything leave my Mac?</summary><p>Your files, their names and sizes never do. LowTide only goes online to look for app updates, and only after you ask for that once. It then asks Apple about your App Store apps, asks other apps' own update addresses, and downloads Homebrew's public list of apps.</p></details>
