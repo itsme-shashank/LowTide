@@ -1,6 +1,6 @@
 # LowTide's website
 
-One page of plain HTML, CSS and JavaScript. There's no build step and no library, and it loads nothing from other sites. Open `index.html` in a browser to see it.
+[lowtide-ey5.pages.dev](https://lowtide-ey5.pages.dev/) is one page of plain HTML, CSS and JavaScript. There's no build step and no library, and it loads nothing from other sites. To see your own changes, open `index.html` in a browser.
 
 ## What's inside
 
@@ -18,12 +18,13 @@ One page of plain HTML, CSS and JavaScript. There's no build step and no library
 
 ## Put it online
 
-There's no build step, so any host for static pages works. On Cloudflare Pages:
+The page is on Cloudflare Pages, but any host for static pages works, because there's no build step. This is how it was set up:
 
 1. In the dashboard, open **Workers & Pages** and choose **Create application**. Continue to Pages, and choose **Import an existing Git repository**.
 2. Pick this repository. Leave the build command empty, and enter `website` as the build output directory.
 3. Choose **Save and Deploy**. After that, every push to `main` updates the page.
-4. In `index.html`, change `images/share.jpg` to its full address, for example `https://example.com/images/share.jpg`. Without that, apps can't show the picture next to a shared link.
+
+If the address ever changes, also change it at the top of `index.html`. Apps need it to show the picture next to a shared link.
 
 Leave visitor statistics off, because the page promises that it has no trackers.
 

@@ -2,6 +2,8 @@
 
 A free, open source Mac app that shows what fills your storage and memory, and cleans up without losing anything you need.
 
+**Website: [lowtide-ey5.pages.dev](https://lowtide-ey5.pages.dev/)**
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.jpg">
   <img alt="The Overview screen. Used space is drawn as water, with a dashed line showing how far it drops after a cleanup." src="docs/images/overview-light.jpg">
@@ -91,9 +93,9 @@ open build/Build/Products/Release/LowTide.app
 
 ## The website
 
-LowTide has a website too, with a 3D sea where the tide goes out as you scroll. It isn't online yet. To see it, open `website/index.html` in a browser. [How it's made](website/README.md)
+Visit [lowtide-ey5.pages.dev](https://lowtide-ey5.pages.dev/), where the tide goes out as you scroll through a 3D sea. [How it's made](website/README.md)
 
-<img alt="The top of the website. Big glass letters spell LowTide in a calm sea at sunset, next to a palm and a floating coconut." src="docs/images/website-sea.jpg">
+<a href="https://lowtide-ey5.pages.dev/"><img alt="The top of the website. Big glass letters spell LowTide in a calm sea at sunset, next to a palm and a floating coconut." src="docs/images/website-sea.jpg"></a>
 
 <p align="center">
   <img width="49%" alt="A little further down, the tide is out. The letters stand on wet sand, with a crab and shells in front of them." src="docs/images/website-beach.jpg">
